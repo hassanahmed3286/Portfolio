@@ -1,6 +1,6 @@
 @font-face{font-family:"Hyper Oxide";src:url("/fonts/HyperOxide.ttf") format("truetype");font-display:swap}
 :root{color-scheme:dark;--page:#0a0e17;--ink:#eae5ec;--quiet:#a9b0be;--accent:#5eead4;--card:#121b2a;--line:#26334a}
-html[data-theme="light"]{color-scheme:light;--page:linear-gradient(150deg,#bfe3ff 0%,#ddd6ff 48%,#ffd3bd 100%);--ink:#17202e;--quiet:#434a58;--accent:#4c2bc4;--card:#fff;--line:rgba(23,32,46,.14)}
+html[data-theme="light"]{color-scheme:light;--page:linear-gradient(150deg,#bfe3ff 0%,#cddfff 50%,#c2f0f0 100%);--ink:#17202e;--quiet:#434a58;--accent:#4c2bc4;--card:#fff;--line:rgba(23,32,46,.14)}
 *{box-sizing:border-box}
 html{background:var(--page) fixed;min-height:100%}
 body{margin:0 auto;padding:0 22px;max-width:760px;color:var(--ink);font:18px/1.7 "Geist","Segoe UI",system-ui,sans-serif}

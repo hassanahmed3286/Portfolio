@@ -32,19 +32,20 @@ html[data-theme="light"] {
   --accentColor: #0b655e;
   --backgroundColor: #eeedff;
   /* Sky into lilac into peach, behind the opening, About and What I Do */
-  --pageBackground: linear-gradient(150deg, #bfe3ff 0%, #ddd6ff 48%, #ffd3bd 100%);
+  --pageBackground: linear-gradient(150deg, #bfe3ff 0%, #cddfff 50%, #c2f0f0 100%);
   /* One colour per section further down */
-  --careerColor: linear-gradient(170deg, #ffeab0 0%, #ffd2b0 100%);
+  --careerColor: linear-gradient(170deg, #ffeeb8 0%, #ffdf9a 100%);
   --workColor: linear-gradient(170deg, #d9d0ff 0%, #bcd6ff 100%);
   --stackColor: linear-gradient(170deg, #b2ecd8 0%, #a9def2 100%);
-  --contactColor: linear-gradient(170deg, #ffd3bd 0%, #ffbccb 100%);
+  --contactColor: linear-gradient(170deg, #c3dbff 0%, #a9c6ff 100%);
   --loaderBackground: var(--pageBackground);
   --loaderInk: #17202e;
-  --capsule: #ffffff;
-  --capsuleLine: rgba(23, 32, 46, 0.12);
+  --wrapColor: #cfe0ff;
+  --wrapEdge: rgba(23, 60, 120, 0.4);
+  --capsuleShadow: 0 15px 15px rgba(0, 0, 0, 0.2);
   --line: rgba(23, 32, 46, 0.3);
   --soft: rgba(23, 32, 46, 0.06);
-  --quiet: #55585f;
+  --quiet: #454952;
 }
 html[data-theme="light"] {
   background: #dfeeff;
@@ -203,7 +204,7 @@ html[data-theme="light"] .techstack {
   background: var(--stackColor);
 }
 html[data-theme="light"] .contact-section {
-  --accentColor: #9c2a12;
+  --accentColor: #1d3fb0;
   margin-top: 0;
   padding-top: 90px;
 }

@@ -11,23 +11,23 @@ const COUNT_MS = 2500;
 const FINISH_MS = 500;
 // Where the count slows down if the download is not finished yet
 const HOLD_AT = 90;
-// Must match the closing transitions in Loading.css
-const CLOSE_MS = 650;
+// These two must match the transitions in Loading.css
+const WELCOME_MS = 850;
+const CLOSE_MS = 1050;
 
 const NUMBERS = Array.from({ length: 101 }, (_, n) => n);
 const numberAt = (n: number) => `translateY(${(-n * 100) / 101}%)`;
-const barAt = (n: number) => `scaleX(${n / 100})`;
 
 /**
- * The number and the bar are moved by the browser's own animation engine, not
- * by a timer. They keep counting evenly while the page is busy preparing the
+ * The number is moved by the browser's own animation engine, not by a timer. It
+ * keeps counting evenly while the page is busy preparing the
  * 3D character, which used to freeze the counter.
  */
 const Loading = ({ isReady }: { isReady: boolean }) => {
   const { setIsLoading } = useLoading();
+  const [isComplete, setIsComplete] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const numbers = useRef<HTMLSpanElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const startedAt = useRef(0);
 
   useEffect(() => {
@@ -43,18 +43,10 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
       ],
       { duration: total, fill: "forwards" }
     );
-    bar.current?.animate(
-      [
-        { transform: barAt(0) },
-        { transform: barAt(HOLD_AT), offset },
-        { transform: barAt(99) },
-      ],
-      { duration: total, fill: "forwards" }
-    );
   }, []);
 
   useEffect(() => {
-    if (!isReady || !numbers.current || !bar.current) return;
+    if (!isReady || !numbers.current) return;
     let cancelled = false;
     let closing: number | undefined;
 
@@ -76,21 +68,20 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
       ],
       timing
     );
-    bar.current.animate(
-      [{ transform: barAt(current) }, { transform: barAt(100) }],
-      timing
-    );
 
     Promise.all([import("./utils/initialFX"), count.finished])
       .then(([{ initialFX }]) => {
         if (cancelled) return;
-        // Let 100% be seen, then clear the capsule before the page opens
+        // Show 100%, then "Welcome", then wrap the screen, then open the page
         closing = window.setTimeout(() => {
-          setIsClosing(true);
+          setIsComplete(true);
           closing = window.setTimeout(() => {
-            initialFX();
-            setIsLoading(false);
-          }, CLOSE_MS);
+            setIsClosing(true);
+            closing = window.setTimeout(() => {
+              initialFX();
+              setIsLoading(false);
+            }, CLOSE_MS);
+          }, WELCOME_MS);
         }, 150);
       })
       .catch(() => {});
@@ -101,6 +92,14 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
       count.cancel();
     };
   }, [isReady, setIsLoading]);
+
+  // The teal light inside the capsule follows the mouse
+  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
+    const { currentTarget: target } = e;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    target.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  }
 
   return (
     <div className={`loader ${isClosing ? "loader-closing" : ""}`}>
@@ -126,19 +125,37 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
             <span> Full Stack Developer</span> <span>Software Engineer</span>
           </Marquee>
         </div>
-        <div className="loading-capsule" role="status" aria-label="Loading">
-          <span>Loading</span>
-          <span className="loading-window" aria-hidden="true">
-            <span className="loading-numbers" ref={numbers}>
-              {NUMBERS.map((n) => (
-                <span key={n}>{n}%</span>
-              ))}
-            </span>
-          </span>
-          <div className="loading-bar" ref={bar}></div>
+        <div className="loading-circle"></div>
+        <div
+          className="loading-wrap"
+          role="status"
+          aria-label="Loading"
+          onMouseMove={handleMouseMove}
+        >
+          <div className="loading-hover"></div>
+          <div className={`loading-button ${isComplete ? "loading-complete" : ""}`}>
+            <div className="loading-container" aria-hidden="true">
+              <div className="loading-content">
+                <div className="loading-content-in">
+                  Loading
+                  <span className="loading-window">
+                    <span className="loading-numbers" ref={numbers}>
+                      {NUMBERS.map((n) => (
+                        <span key={n}>{n}%</span>
+                      ))}
+                    </span>
+                  </span>
+                </div>
+              </div>
+              <div className="loading-box"></div>
+            </div>
+            <div className="loading-content2" aria-hidden="true">
+              <span>Welcome</span>
+            </div>
+          </div>
         </div>
       </div>
-      {/* The page's own colour, faded in last so the page opens without a jump */}
+      {/* The page's own background, once the circle has covered the screen */}
       <div className="loading-cover"></div>
     </div>
   );

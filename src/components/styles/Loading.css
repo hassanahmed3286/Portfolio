@@ -1,8 +1,9 @@
 :root {
   --loaderBackground: linear-gradient(135deg, #0a0e17 0%, #0d1626 55%, #10273a 100%);
   --loaderInk: #eae5ec;
-  --capsule: #14263a;
-  --capsuleLine: rgba(94, 234, 212, 0.35);
+  --wrapColor: #0a0e17;
+  --wrapEdge: rgba(45, 212, 191, 0.45);
+  --capsuleShadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 15px 30px rgba(0, 0, 0, 0.4);
 }
 
 .loading-screen {
@@ -16,34 +17,119 @@
   justify-content: center;
 }
 
-.loading-capsule {
+/* Black capsule with a teal light that follows the mouse */
+.loading-wrap {
+  --Lsize: 145px;
   position: relative;
   z-index: 9;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 34px;
-  padding: 20px 34px;
+  padding: 6px;
   overflow: hidden;
   border-radius: 100px;
-  border: 1px solid var(--capsuleLine);
-  background-color: var(--capsule);
-  color: var(--loaderInk);
+  background-color: #000;
+  box-shadow: var(--capsuleShadow);
+  transition: opacity 0.3s ease-in 0.1s;
+  will-change: opacity;
+}
+
+/* Starts hidden behind the capsule and grows until it wraps the whole screen.
+   Only its scale changes, so it stays smooth while the page is busy. */
+.loading-circle {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  width: 60vmax;
+  height: 60vmax;
+  margin: -30vmax 0 0 -30vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--wrapColor) 86%, var(--wrapEdge) 88%, transparent);
+  transform: scale(0.04);
+  will-change: transform;
+}
+
+.loading-hover {
+  position: absolute;
+  top: var(--mouse-y, 50%);
+  left: var(--mouse-x, 50%);
+  width: 250px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #2dd4bf;
+  filter: blur(30px);
+  transform: translate(-50%, -50%);
+}
+
+.loading-button {
+  position: relative;
+  z-index: 9;
+  padding: 20px 50px;
+  overflow: hidden;
+  border-radius: 100px;
+  background-color: #000;
+  color: #eae5ec;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 1px;
+}
+
+.loading-button::before {
+  content: "";
+  position: absolute;
+  z-index: 99;
+  top: var(--mouse-y, 50%);
+  left: var(--mouse-x, 50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #fff;
+  filter: blur(60px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.loading-button:hover::before {
+  opacity: 1;
+}
+
+/* "Loading 0%" lies over "Welcome" and slides shut when the count is done */
+.loading-container {
+  position: absolute;
+  z-index: 9;
+  top: 50%;
+  left: 50px;
+  width: 100%;
+  max-width: var(--Lsize);
+  transform: translateY(-50%);
+  transition: max-width 0.7s ease;
+}
+
+.loading-complete .loading-container {
+  max-width: 0;
+}
+
+.loading-content {
+  overflow: hidden;
+  background-color: #000;
   text-transform: uppercase;
-  transition: opacity 0.25s ease-out, transform 0.25s ease-in;
+}
+
+.loading-content-in {
+  position: relative;
+  width: var(--Lsize);
 }
 
 /* Shows one line of the 0% to 100% list at a time */
 .loading-window {
+  position: absolute;
+  top: 0;
+  right: 0;
   height: 1.4em;
-  width: 3.2em;
   overflow: hidden;
-  text-align: right;
+  font-weight: 300;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 0.7;
 }
 
 .loading-numbers,
@@ -55,16 +141,41 @@
   will-change: transform;
 }
 
-.loading-bar {
+.loading-box {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 4px;
-  background-color: var(--accentColor);
-  transform: scaleX(0);
-  transform-origin: left;
-  will-change: transform;
+  top: 50%;
+  right: 0;
+  width: 15px;
+  height: 25px;
+  background-color: #fff;
+  transform: translate(100%, -50%);
+  animation: blink 1s linear infinite;
+}
+
+.loading-complete .loading-box {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.2s 0.6s;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  25%,
+  75% {
+    opacity: 1;
+  }
+}
+
+.loading-content2 {
+  width: var(--Lsize);
+  overflow: hidden;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
 }
 
 .loading-cover {
@@ -74,16 +185,26 @@
   background: var(--pageBackground, var(--backgroundColor));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease-in-out 0.2s;
+  transition: opacity 0.3s linear 0.7s;
+  will-change: opacity;
 }
 
-/* Closing: capsule and words leave first, then the page colour covers all */
-.loader-closing .loading-capsule {
+/* Closing: the circle grows out of the capsule and wraps the whole screen */
+.loader-closing .loading-wrap {
   opacity: 0;
-  transform: scale(0.85);
 }
 
-.loader-closing .loading-marquee,
+.loader-closing .loading-circle {
+  transform: scale(2.8);
+  transition: transform 0.95s cubic-bezier(0.6, 0, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-closing .loading-circle {
+    transform: scale(0.04);
+  }
+}
+
 .loader-closing .loaderGame {
   opacity: 0;
 }
@@ -182,7 +303,6 @@
   color: var(--loaderInk);
   font-size: 60px;
   font-weight: 600;
-  transition: opacity 0.25s;
   text-transform: uppercase;
 }
 
@@ -238,9 +358,17 @@
 }
 
 @media only screen and (min-width: 1400px) {
-  .loading-capsule {
-    padding: 28px 48px;
+  .loading-wrap {
+    --Lsize: 210px;
+  }
+
+  .loading-button {
+    padding: 30px 70px;
     font-size: 25px;
+  }
+
+  .loading-container {
+    left: 70px;
   }
 
   .loading-marquee {

@@ -7,18 +7,8 @@ export function initialFX() {
   document.body.style.overflowY = "auto";
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
-  gsap.to("body", {
-    backgroundColor: getComputedStyle(document.documentElement)
-      .getPropertyValue("--backgroundColor")
-      .trim(),
-    duration: 0.5,
-    delay: 1,
-    // Hand the colour back to the stylesheet, so the theme switch can change it
-    onComplete: () => {
-      document.body.classList.add("site-open");
-      gsap.set("body", { clearProps: "backgroundColor" });
-    },
-  });
+  // The loading screen has just faded to this same colour
+  document.body.classList.add("site-open");
 
   if (prefersReducedMotion()) {
     gsap.set([".landing-h2-info-1", ".landing-h2-2"], { opacity: 0 });
@@ -27,7 +17,7 @@ export function initialFX() {
   }
 
   var landingText = new SplitText(
-    [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
+    [".landing-lead", ".landing-hello", ".landing-intro h1"],
     {
       type: "chars,lines",
       linesClass: "split-line",

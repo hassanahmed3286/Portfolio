@@ -1,59 +1,114 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
 import { prefersReducedMotion } from "./utils/motion";
 import Marquee from "react-fast-marquee";
 
-const Loading = ({ percent }: { percent: number }) => {
-  const { setIsLoading } = useLoading();
-  const [loaded, setLoaded] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [clicked, setClicked] = useState(false);
+// How long a full count takes when everything arrives in time
+const COUNT_MS = 2500;
+// Shortest run from wherever the count is up to 100, after a slow download
+const FINISH_MS = 500;
+// Where the count slows down if the download is not finished yet
+const HOLD_AT = 90;
+// Must match the closing transitions in Loading.css
+const CLOSE_MS = 650;
 
-  if (percent >= 100 && !loaded) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 850);
-    }, 150);
-  }
+const NUMBERS = Array.from({ length: 101 }, (_, n) => n);
+const numberAt = (n: number) => `translateY(${(-n * 100) / 101}%)`;
+const barAt = (n: number) => `scaleX(${n / 100})`;
+
+/**
+ * The number and the bar are moved by the browser's own animation engine, not
+ * by a timer. They keep counting evenly while the page is busy preparing the
+ * 3D character, which used to freeze the counter.
+ */
+const Loading = ({ isReady }: { isReady: boolean }) => {
+  const { setIsLoading } = useLoading();
+  const [isClosing, setIsClosing] = useState(false);
+  const numbers = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const startedAt = useRef(0);
 
   useEffect(() => {
-    import("./utils/initialFX").then((module) => {
-      if (isLoaded) {
-        setClicked(true);
-        setTimeout(() => {
-          if (module.initialFX) {
-            module.initialFX();
-          }
-          setIsLoading(false);
-        }, 900);
-      }
-    });
-  }, [isLoaded, setIsLoading]);
+    startedAt.current = performance.now();
+    // Up to 90 at an even pace, then ever slower steps until all has arrived
+    const total = 20000;
+    const offset = ((COUNT_MS * HOLD_AT) / 100 / total);
+    numbers.current?.animate(
+      [
+        { transform: numberAt(0), easing: `steps(${HOLD_AT})` },
+        { transform: numberAt(HOLD_AT), offset, easing: "steps(9)" },
+        { transform: numberAt(99) },
+      ],
+      { duration: total, fill: "forwards" }
+    );
+    bar.current?.animate(
+      [
+        { transform: barAt(0) },
+        { transform: barAt(HOLD_AT), offset },
+        { transform: barAt(99) },
+      ],
+      { duration: total, fill: "forwards" }
+    );
+  }, []);
 
-  function handleMouseMove(e: React.MouseEvent<HTMLElement>) {
-    const { currentTarget: target } = e;
-    const rect = target.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    target.style.setProperty("--mouse-x", `${x}px`);
-    target.style.setProperty("--mouse-y", `${y}px`);
-  }
+  useEffect(() => {
+    if (!isReady || !numbers.current || !bar.current) return;
+    let cancelled = false;
+    let closing: number | undefined;
+
+    const strip = numbers.current;
+    const shift = -new DOMMatrix(getComputedStyle(strip).transform).m42;
+    const current = Math.round((shift / strip.offsetHeight) * 101);
+    const elapsed = performance.now() - startedAt.current;
+    const timing = {
+      duration: Math.max(FINISH_MS, COUNT_MS - elapsed),
+      fill: "forwards" as const,
+    };
+    const count = strip.animate(
+      [
+        {
+          transform: numberAt(current),
+          easing: `steps(${Math.max(1, 100 - current)})`,
+        },
+        { transform: numberAt(100) },
+      ],
+      timing
+    );
+    bar.current.animate(
+      [{ transform: barAt(current) }, { transform: barAt(100) }],
+      timing
+    );
+
+    Promise.all([import("./utils/initialFX"), count.finished])
+      .then(([{ initialFX }]) => {
+        if (cancelled) return;
+        // Let 100% be seen, then clear the capsule before the page opens
+        closing = window.setTimeout(() => {
+          setIsClosing(true);
+          closing = window.setTimeout(() => {
+            initialFX();
+            setIsLoading(false);
+          }, CLOSE_MS);
+        }, 150);
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+      clearTimeout(closing);
+      count.cancel();
+    };
+  }, [isReady, setIsLoading]);
 
   return (
-    <>
-      {/* Animated background circles - same as landing page */}
-      <div className="loading-circle1"></div>
-      <div className="loading-circle2"></div>
-      
+    <div className={`loader ${isClosing ? "loader-closing" : ""}`}>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
           <span className="loading-logo">Ahmed</span>
         </a>
-        <div className={`loaderGame ${clicked && "loader-out"}`}>
+        <div className="loaderGame">
           <div className="loaderGame-container">
             <div className="loaderGame-in">
               {[...Array(27)].map((_, index) => (
@@ -71,70 +126,22 @@ const Loading = ({ percent }: { percent: number }) => {
             <span> Full Stack Developer</span> <span>Software Engineer</span>
           </Marquee>
         </div>
-        <div
-          className={`loading-wrap ${clicked && "loading-clicked"}`}
-          onMouseMove={(e) => handleMouseMove(e)}
-        >
-          <div className="loading-hover"></div>
-          <div className={`loading-button ${loaded && "loading-complete"}`}>
-            <div className="loading-container">
-              <div className="loading-content">
-                <div className="loading-content-in">
-                  Loading <span>{percent}%</span>
-                </div>
-              </div>
-              <div className="loading-box"></div>
-            </div>
-            <div className="loading-content2">
-              <span>Welcome</span>
-            </div>
-          </div>
+        <div className="loading-capsule" role="status" aria-label="Loading">
+          <span>Loading</span>
+          <span className="loading-window" aria-hidden="true">
+            <span className="loading-numbers" ref={numbers}>
+              {NUMBERS.map((n) => (
+                <span key={n}>{n}%</span>
+              ))}
+            </span>
+          </span>
+          <div className="loading-bar" ref={bar}></div>
         </div>
       </div>
-    </>
+      {/* The page's own colour, faded in last so the page opens without a jump */}
+      <div className="loading-cover"></div>
+    </div>
   );
 };
 
 export default Loading;
-
-export const setProgress = (setLoading: (value: number) => void) => {
-  let percent: number = 0;
-
-  let interval = setInterval(() => {
-    if (percent <= 50) {
-      let rand = Math.round(Math.random() * 5);
-      percent = percent + rand;
-      setLoading(percent);
-    } else {
-      clearInterval(interval);
-      interval = setInterval(() => {
-        percent = percent + Math.round(Math.random());
-        setLoading(percent);
-        if (percent > 91) {
-          clearInterval(interval);
-        }
-      }, 2000);
-    }
-  }, 100);
-
-  function clear() {
-    clearInterval(interval);
-    setLoading(100);
-  }
-
-  function loaded() {
-    return new Promise<number>((resolve) => {
-      clearInterval(interval);
-      interval = setInterval(() => {
-        if (percent < 100) {
-          percent = Math.min(100, percent + 4);
-          setLoading(percent);
-        } else {
-          resolve(percent);
-          clearInterval(interval);
-        }
-      }, 2);
-    });
-  }
-  return { loaded, percent, clear };
-};

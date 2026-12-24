@@ -1,0 +1,30 @@
+@font-face{font-family:"Hyper Oxide";src:url("/fonts/HyperOxide.ttf") format("truetype");font-display:swap}
+:root{color-scheme:dark;--page:#0a0e17;--ink:#eae5ec;--quiet:#a9b0be;--accent:#5eead4;--card:#121b2a;--line:#26334a}
+html[data-theme="light"]{color-scheme:light;--page:linear-gradient(150deg,#bfe3ff 0%,#ddd6ff 48%,#ffd3bd 100%);--ink:#17202e;--quiet:#434a58;--accent:#4c2bc4;--card:#fff;--line:rgba(23,32,46,.14)}
+*{box-sizing:border-box}
+html{background:var(--page) fixed;min-height:100%}
+body{margin:0 auto;padding:0 22px;max-width:760px;color:var(--ink);font:18px/1.7 "Geist","Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:28px 0 44px}
+header nav{display:flex;gap:22px;font-size:16px}
+header nav a{color:inherit;text-decoration:none}
+header nav a:hover{color:var(--accent)}
+.logo{font:24px "Hyper Oxide",sans-serif;color:inherit;text-decoration:none;text-transform:uppercase}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--quiet);margin-bottom:22px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:25px;line-height:1.3;margin:42px 0 10px}
+.lead,.byline{color:var(--quiet);margin:0 0 34px}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.posts a{display:block;padding:24px 26px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none}
+.posts a:hover{border-color:var(--accent)}
+.posts :is(h2,h3){margin:0 0 6px;font-size:22px;line-height:1.3}
+.posts.small h3{font-size:19px}
+.posts p{margin:0 0 8px}
+.posts time{color:var(--quiet);font-size:15px}
+.author{margin-top:56px;padding:24px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.author h2{margin:0 0 8px;font-size:20px}
+.author p{margin:0 0 8px}
+footer{margin-top:64px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--quiet);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer p{margin:0}
+footer a{margin-right:12px}

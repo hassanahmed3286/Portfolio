@@ -14,7 +14,6 @@ import {
 import setAnimations from "./utils/animationUtils";
 import { setAllTimeline } from "../utils/GsapScroll";
 import { prefersReducedMotion } from "../utils/motion";
-import { setProgress } from "../Loading";
 
 // Seconds into the intro between which the head passes from the recorded
 // animation to following the mouse
@@ -24,13 +23,11 @@ const LOOK_FULL = 2.4;
 const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
   const hoverDivRef = useRef<HTMLDivElement>(null);
-  const { isLoading, setLoading } = useLoading();
-  const isLoadingRef = useRef(isLoading);
+  const { isLoading, markReady } = useLoading();
   const startRef = useRef<(() => void) | null>(null);
 
   // Begin the intro the moment the loading screen is gone
   useEffect(() => {
-    isLoadingRef.current = isLoading;
     if (!isLoading) startRef.current?.();
   }, [isLoading]);
 
@@ -77,7 +74,6 @@ const Scene = () => {
     observer.observe(container);
 
     const light = setLighting(scene);
-    const progress = setProgress((value) => setLoading(value));
     const { loadCharacter } = setCharacter(renderer, scene, camera);
 
     loadCharacter(light.environmentReady, () => disposed)
@@ -147,9 +143,7 @@ const Scene = () => {
           clock.start();
           animate();
         };
-        progress.loaded().then(() => {
-          if (!isLoadingRef.current) startRef.current?.();
-        });
+        markReady();
       })
       .catch((error) => {
         // Open the site without the character rather than loading forever
@@ -157,7 +151,7 @@ const Scene = () => {
         if (disposed) return;
         gsap.set(".what-box-in", { display: "flex" });
         setAllTimeline();
-        progress.loaded();
+        markReady();
       });
 
     const onMouseMove = (event: MouseEvent) =>
@@ -198,7 +192,7 @@ const Scene = () => {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }, [markReady]);
 
   return (
     <>

@@ -63,22 +63,22 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://github.com/hassanahmed3286" target="_blank">
+          <a href="https://github.com/hassanahmed3286" target="_blank" aria-label="GitHub">
             <FaGithub />
           </a>
         </span>
         <span>
-          <a href="https://www.linkedin.com/in/muhammad-ahmed-hassan-b10261244/" target="_blank">
+          <a href="https://www.linkedin.com/in/muhammad-ahmed-hassan-b10261244/" target="_blank" aria-label="LinkedIn">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://x.com/MuhammadAh83484" target="_blank">
+          <a href="https://x.com/MuhammadAh83484" target="_blank" aria-label="X (Twitter)">
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/m_ahmed.dev/" target="_blank">
+          <a href="https://www.instagram.com/m_ahmed.dev/" target="_blank" aria-label="Instagram">
             <FaInstagram />
           </a>
         </span>

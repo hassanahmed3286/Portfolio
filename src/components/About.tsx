@@ -4,7 +4,7 @@ const About = () => {
   return (
     <div className="about-section" id="about">
       <div className="about-me">
-        <h3 className="title">About Me</h3>
+        <h2 className="title">About Me</h2>
         <p className="para">
           Full Stack & AI Engineer with 2+ years of experience delivering 20+ web,
           mobile and desktop applications for clients in Pakistan, the UAE,

@@ -190,11 +190,13 @@ const Work = () => {
                   <div className="carousel-content">
                     <div className="carousel-info">
                       <div className="carousel-number">
-                        <h3>{String(index + 1).padStart(2, "0")}</h3>
+                        <div className="carousel-count">
+                          {String(index + 1).padStart(2, "0")}
+                        </div>
                         <span className="carousel-year">{project.year}</span>
                       </div>
                       <div className="carousel-details">
-                        <h4>{project.title}</h4>
+                        <h3>{project.title}</h3>
                         <p className="carousel-category">
                           {project.category}
                         </p>
@@ -219,7 +221,7 @@ const Work = () => {
                       <WorkImage
                         image={project.image}
                         ratio={project.ratio}
-                        alt={project.title}
+                        alt={`${project.title}: ${project.category}`}
                         isNear={Math.abs(index - currentIndex) <= 1}
                       />
                     </div>

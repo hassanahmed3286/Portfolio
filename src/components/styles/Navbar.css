@@ -19,7 +19,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  column-gap: 40px;
+  column-gap: 28px;
   row-gap: 8px;
   align-items: end;
 }
@@ -61,7 +61,7 @@
     font-size: 16px;
   }
 }
-@media only screen and (min-width: 900px) {
+@media only screen and (min-width: 960px) {
   .navbar-connect {
     display: block;
   }
@@ -71,7 +71,7 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
+    column-gap: 48px;
     font-size: 16px;
   }
   .navbar-connect {

@@ -5,14 +5,15 @@ import "./styles/Theme.css";
 // index.html sets the saved choice before anything is drawn
 const ThemeToggle = () => {
   const [isLight, setIsLight] = useState(
-    document.documentElement.dataset.theme === "light"
+    typeof document !== "undefined" &&
+      document.documentElement.dataset.theme === "light"
   );
 
   const toggle = () => {
     const theme = isLight ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem("theme", theme);
+      localStorage.setItem("theme-choice", theme);
     } catch {
       // Private browsing: the choice just isn't remembered
     }

@@ -5,23 +5,23 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
-        <h3>Contact</h3>
+        <h2>Contact</h2>
         <div className="contact-flex">
           <div className="contact-box">
-            <h4>Email</h4>
+            <h3>Email</h3>
             <p>
               <a href="mailto:hassanahmed3286@gmail.com" data-cursor="disable">
                 hassanahmed3286@gmail.com
               </a>
             </p>
-            <h4>Education</h4>
+            <h3>Education</h3>
             <p>
               BS in Software Engineering, <br />
               International Islamic University Islamabad
             </p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h3>Social</h3>
             <a
               href="https://github.com/hassanahmed3286"
               target="_blank"
@@ -56,12 +56,12 @@ const Contact = () => {
             </a>
           </div>
           <div className="contact-box">
-            <h2>
+            <div className="contact-credit">
               Designed and Developed <br /> by <span>Muhammad Ahmed Hassan</span>
-            </h2>
-            <h5>
+            </div>
+            <div className="contact-year">
               <MdCopyright /> 2026
-            </h5>
+            </div>
           </div>
         </div>
       </div>

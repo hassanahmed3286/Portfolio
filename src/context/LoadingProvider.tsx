@@ -1,8 +1,9 @@
 import {
   createContext,
   PropsWithChildren,
+  useCallback,
   useContext,
-  useEffect,
+  useMemo,
   useState,
 } from "react";
 import Loading from "../components/Loading";
@@ -10,25 +11,25 @@ import Loading from "../components/Loading";
 interface LoadingType {
   isLoading: boolean;
   setIsLoading: (state: boolean) => void;
-  setLoading: (percent: number) => void;
+  /** Everything needed to open the site has arrived */
+  markReady: () => void;
 }
 
 export const LoadingContext = createContext<LoadingType | null>(null);
 
 export const LoadingProvider = ({ children }: PropsWithChildren) => {
   const [isLoading, setIsLoading] = useState(true);
-  const [loading, setLoading] = useState(0);
+  const [isReady, setIsReady] = useState(false);
+  const markReady = useCallback(() => setIsReady(true), []);
 
-  const value = {
-    isLoading,
-    setIsLoading,
-    setLoading,
-  };
-  useEffect(() => {}, [loading]);
+  const value = useMemo(
+    () => ({ isLoading, setIsLoading, markReady }),
+    [isLoading, markReady]
+  );
 
   return (
-    <LoadingContext.Provider value={value as LoadingType}>
-      {isLoading && <Loading percent={loading} />}
+    <LoadingContext.Provider value={value}>
+      {isLoading && <Loading isReady={isReady} />}
       <main className="main-body">{children}</main>
     </LoadingContext.Provider>
   );

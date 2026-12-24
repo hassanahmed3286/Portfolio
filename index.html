@@ -1,17 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>
-    // Light or dark: ?theme=dark in the address, else the visitor's last choice, else light
+    // Dark first. Light only for ?theme=light, or a visitor who chose it with the switch
     try {
-      var theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
-      if (theme === "dark") document.documentElement.dataset.theme = "dark";
+      var theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme-choice");
+      if (theme === "light") document.documentElement.dataset.theme = "light";
     } catch (e) {}
   </script>
+  <style>
+    /* No white flash before the styles arrive */
+    html { background-color: #0a0e17 }
+    html[data-theme="light"] { background-color: #dfeeff }
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- media="print" keeps a slow font server from holding up the whole site -->

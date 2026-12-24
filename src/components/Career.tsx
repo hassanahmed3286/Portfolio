@@ -15,10 +15,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Frontend Development Intern</h4>
-                <h5>Buzzware Tech</h5>
+                <h3>Frontend Development Intern</h3>
+                <div className="career-company">Buzzware Tech</div>
               </div>
-              <h3>Aug 2024 – Sep 2024</h3>
+              <div className="career-date">Aug 2024 – Sep 2024</div>
             </div>
             <p>
               Built responsive, user-friendly websites leveraging HTML5, CSS3, JavaScript, and React.
@@ -29,10 +29,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Cyber Security Professional (Junior Level)</h4>
-                <h5>Hazza Institute of Technology</h5>
+                <h3>Cyber Security Professional (Junior Level)</h3>
+                <div className="career-company">Hazza Institute of Technology</div>
               </div>
-              <h3>Apr 2025 – Jul 2025</h3>
+              <div className="career-date">Apr 2025 – Jul 2025</div>
             </div>
             <p>
               Monitored and analyzed security events using SIEM tools (Splunk, QRadar).
@@ -43,10 +43,10 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Full Stack & AI Engineer</h4>
-                <h5>Freelance & Contract</h5>
+                <h3>Full Stack & AI Engineer</h3>
+                <div className="career-company">Freelance & Contract</div>
               </div>
-              <h3>2024 – Present</h3>
+              <div className="career-date">2024 – Present</div>
             </div>
             <p>
               Delivered 20+ production applications end to end for clients in Pakistan, the UAE, Australia and the US.

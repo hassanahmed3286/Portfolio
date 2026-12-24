@@ -12,6 +12,13 @@ export default function handleResize(
   let canvas3d = canvasDiv.current.getBoundingClientRect();
   const width = canvas3d.width;
   const height = canvas3d.height;
+  // Phones fire "resize" whenever the address bar slides away while scrolling
+  const current = renderer.getSize(new THREE.Vector2());
+  if (
+    Math.abs(current.x - width) < 1.5 &&
+    Math.abs(current.y - height) < 1.5
+  )
+    return;
   renderer.setSize(width, height);
   camera.aspect = width / height;
   camera.updateProjectionMatrix();

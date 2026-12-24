@@ -34,49 +34,27 @@ export const handleTouchEnd = (
   }, 2000);
 };
 
-export const handleHeadRotation = (
-  headBone: THREE.Object3D,
-  mouseX: number,
-  mouseY: number,
-  interpolationX: number,
-  interpolationY: number,
-  lerp: (x: number, y: number, t: number) => number
+/**
+ * Eases `look` towards the mouse. `look` is kept apart from the bone itself, so
+ * it never competes with the recorded animation for control of the head.
+ */
+export const updateLook = (
+  look: { x: number; y: number },
+  mouse: { x: number; y: number },
+  interpolation: { x: number; y: number },
+  delta: number
 ) => {
-  if (!headBone) return;
+  // Same speed on every screen, whether it refreshes 60 or 240 times a second
+  const ease = (from: number, to: number, amount: number) =>
+    THREE.MathUtils.lerp(from, to, 1 - Math.pow(1 - amount, delta * 60));
+
   if (window.scrollY < 200) {
     const maxRotation = Math.PI / 6;
-    headBone.rotation.y = lerp(
-      headBone.rotation.y,
-      mouseX * maxRotation,
-      interpolationY
-    );
-    let minRotationX = -0.3;
-    let maxRotationX = 0.4;
-    if (mouseY > minRotationX) {
-      if (mouseY < maxRotationX) {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -mouseY - 0.5 * maxRotation,
-          interpolationX
-        );
-      } else {
-        headBone.rotation.x = lerp(
-          headBone.rotation.x,
-          -maxRotation - 0.5 * maxRotation,
-          interpolationX
-        );
-      }
-    } else {
-      headBone.rotation.x = lerp(
-        headBone.rotation.x,
-        -minRotationX - 0.5 * maxRotation,
-        interpolationX
-      );
-    }
-  } else {
-    if (window.innerWidth > 1024) {
-      headBone.rotation.x = lerp(headBone.rotation.x, -0.4, 0.03);
-      headBone.rotation.y = lerp(headBone.rotation.y, -0.3, 0.03);
-    }
+    const up = mouse.y >= 0.4 ? maxRotation : Math.max(mouse.y, -0.3);
+    look.y = ease(look.y, mouse.x * maxRotation, interpolation.y);
+    look.x = ease(look.x, -up - 0.5 * maxRotation, interpolation.x);
+  } else if (window.innerWidth > 1024) {
+    look.x = ease(look.x, -0.4, 0.03);
+    look.y = ease(look.y, -0.3, 0.03);
   }
 };

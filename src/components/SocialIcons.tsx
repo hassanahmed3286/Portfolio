@@ -24,11 +24,14 @@ const SocialIcons = () => {
       let currentY = 0;
 
       const updatePosition = () => {
-        currentX += (mouseX - currentX) * 0.1;
-        currentY += (mouseY - currentY) * 0.1;
-
-        link.style.setProperty("--siLeft", `${currentX}px`);
-        link.style.setProperty("--siTop", `${currentY}px`);
+        const dx = mouseX - currentX;
+        const dy = mouseY - currentY;
+        if (Math.abs(dx) + Math.abs(dy) > 0.05) {
+          currentX += dx * 0.1;
+          currentY += dy * 0.1;
+          link.style.setProperty("--siLeft", `${currentX}px`);
+          link.style.setProperty("--siTop", `${currentY}px`);
+        }
 
         requestAnimationFrame(updatePosition);
       };
@@ -70,17 +73,21 @@ const SocialIcons = () => {
           </a>
         </span>
         <span>
-          <a href="https://x.com/hassanahmed3286" target="_blank">
+          <a href="https://x.com/MuhammadAh83484" target="_blank">
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com/hassanahmed3286" target="_blank">
+          <a href="https://www.instagram.com/m_ahmed.dev/" target="_blank">
             <FaInstagram />
           </a>
         </span>
       </div>
-      <a className="resume-button" href="#">
+      <a
+        className="resume-button"
+        href="/Muhammad_Ahmed_Hassan_Resume.pdf"
+        target="_blank"
+      >
         <HoverLinks text="RESUME" />
         <span>
           <TbNotes />

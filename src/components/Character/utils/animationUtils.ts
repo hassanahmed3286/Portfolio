@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTF } from "three-stdlib";
+import { prefersReducedMotion } from "../../utils/motion";
 import { eyebrowBoneNames, typingBoneNames } from "../../../data/boneData";
 
 const setAnimations = (gltf: GLTF) => {
@@ -39,6 +40,11 @@ const setAnimations = (gltf: GLTF) => {
     const introAction = mixer.clipAction(introClip!);
     introAction.clampWhenFinished = true;
     introAction.reset().play();
+    if (prefersReducedMotion()) {
+      // Go straight to the final pose
+      mixer.update(introClip!.duration);
+      return;
+    }
     setTimeout(() => {
       const blink = gltf.animations.find((clip) => clip.name === "Blink");
       mixer.clipAction(blink!).play().fadeIn(0.5);

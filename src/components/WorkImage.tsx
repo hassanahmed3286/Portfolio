@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { CSSProperties, useState } from "react";
 import { MdArrowOutward } from "react-icons/md";
+import { useLoading } from "../context/LoadingProvider";
 
 interface Props {
   image: string;
+  ratio: number;
+  isNear: boolean;
   alt?: string;
   video?: string;
   link?: string;
 }
 
 const WorkImage = (props: Props) => {
+  const { isLoading } = useLoading();
   const [isVideo, setIsVideo] = useState(false);
   const [video, setVideo] = useState("");
   const handleMouseEnter = async () => {
@@ -29,6 +33,7 @@ const WorkImage = (props: Props) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setIsVideo(false)}
         target="_blank"
+        style={{ "--ratio": props.ratio } as CSSProperties}
         data-cursor={"disable"}
       >
         {props.link && (
@@ -36,7 +41,19 @@ const WorkImage = (props: Props) => {
             <MdArrowOutward />
           </div>
         )}
-        <img src={props.image} alt={props.alt} />
+        <img
+          // Wait until the site has opened, so pictures never delay it
+          src={isLoading ? undefined : `${props.image}-1440.webp`}
+          srcSet={
+            isLoading
+              ? undefined
+              : `${props.image}-720.webp 720w, ${props.image}-1440.webp 1440w`
+          }
+          sizes="(max-width: 900px) 450px, 720px"
+          loading={props.isNear ? "eager" : "lazy"}
+          decoding="async"
+          alt={props.alt}
+        />
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
       </a>
     </div>

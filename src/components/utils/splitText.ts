@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { SplitText } from "gsap/SplitText";
+import { prefersReducedMotion } from "./motion";
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
@@ -10,9 +11,11 @@ interface ParaElement extends HTMLElement {
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
+let listening = false;
+
 export default function setSplitText() {
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if (window.innerWidth < 900) return;
+  if (window.innerWidth < 900 || prefersReducedMotion()) return;
   const paras: NodeListOf<ParaElement> = document.querySelectorAll(".para");
   const titles: NodeListOf<ParaElement> = document.querySelectorAll(".title");
 
@@ -29,24 +32,28 @@ export default function setSplitText() {
     para.split = new SplitText(para, {
       type: "lines,words",
       linesClass: "split-line",
+      // Measure the lines again when the font arrives or the width changes
+      autoSplit: true,
+      onSplit: (self) => {
+        para.anim = gsap.fromTo(
+          self.words,
+          { autoAlpha: 0, y: 80 },
+          {
+            autoAlpha: 1,
+            scrollTrigger: {
+              trigger: para.parentElement?.parentElement,
+              toggleActions: ToggleAction,
+              start: TriggerStart,
+            },
+            duration: 1,
+            ease: "power3.out",
+            y: 0,
+            stagger: 0.02,
+          }
+        );
+        return para.anim;
+      },
     });
-
-    para.anim = gsap.fromTo(
-      para.split?.words || [],
-      { autoAlpha: 0, y: 80 },
-      {
-        autoAlpha: 1,
-        scrollTrigger: {
-          trigger: para.parentElement?.parentElement,
-          toggleActions: ToggleAction,
-          start: TriggerStart,
-        },
-        duration: 1,
-        ease: "power3.out",
-        y: 0,
-        stagger: 0.02,
-      }
-    );
   });
   titles.forEach((title: ParaElement) => {
     if (title.anim) {
@@ -76,5 +83,9 @@ export default function setSplitText() {
     );
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  // Once only: adding it on every call doubled the work after each refresh
+  if (!listening) {
+    listening = true;
+    ScrollTrigger.addEventListener("refresh", setSplitText);
+  }
 }

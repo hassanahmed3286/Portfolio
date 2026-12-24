@@ -1,0 +1,154 @@
+/* ── Light / dark switch ── */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eae5ec;
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+.theme-toggle:hover {
+  color: var(--accentColor);
+  border-color: var(--accentColor);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accentColor);
+  outline-offset: 3px;
+}
+body.site-open {
+  background-color: var(--backgroundColor);
+}
+
+/* ── Light version: everything not listed here is shared with the dark one ── */
+html[data-theme="light"] {
+  color-scheme: light;
+  color: #17202e;
+  --accentColor: #0b655e;
+  --backgroundColor: #f6f0e5;
+  --line: rgba(23, 32, 46, 0.3);
+  --soft: rgba(23, 32, 46, 0.06);
+  --quiet: #55585f;
+}
+html[data-theme="light"] body {
+  background-color: var(--backgroundColor);
+}
+html[data-theme="light"] :is(.nav-logo, .contact-btn, .theme-toggle, .header ul li, .carousel-arrow, .resume-button:hover, div.resume-button span) {
+  color: #17202e;
+}
+html[data-theme="light"] :is(.theme-toggle, .contact-btn, .carousel-arrow, .what-tags) {
+  background: var(--soft);
+  border-color: var(--line);
+}
+html[data-theme="light"] :is(.theme-toggle, .carousel-arrow):hover {
+  color: var(--accentColor);
+  border-color: var(--accentColor);
+}
+html[data-theme="light"] .contact-btn:hover {
+  background: rgba(23, 32, 46, 0.12);
+  box-shadow: 0 8px 25px rgba(23, 32, 46, 0.12);
+}
+html[data-theme="light"] .resume-button {
+  color: var(--quiet);
+}
+/* The icon under the pointer sits on the dark-blending cursor circle */
+html[data-theme="light"] .social-icons:is(:hover, :has(a:hover)),
+html[data-theme="light"] .social-icons a:hover {
+  color: var(--accentColor);
+}
+html[data-theme="light"] :is(.landing-circle1, .landing-circle2) {
+  opacity: 0.55;
+}
+html[data-theme="light"] h2.landing-info-h2 {
+  color: #0f766e;
+}
+html[data-theme="light"] .landing-info-h2::after {
+  background-image: linear-gradient(0deg, var(--backgroundColor) 40%, rgba(246, 240, 229, 0) 110%);
+}
+html[data-theme="light"] .career-section h2 {
+  background-image: linear-gradient(0deg, #0f766e, #17202e);
+}
+html[data-theme="light"] :is(.what-content, .what-corner, .what-arrow)::before,
+html[data-theme="light"] :is(.what-content, .what-corner)::after,
+html[data-theme="light"] .what-arrow {
+  border-color: #17202e;
+}
+html[data-theme="light"] :is(.what-border1, .what-border2) line {
+  stroke: #17202e;
+}
+html[data-theme="light"] :is(.what-content h4, .what-content-in h5, .contact-flex h4, .contact-box h5) {
+  opacity: 0.75;
+}
+html[data-theme="light"] a.contact-social {
+  border-bottom-color: var(--line);
+}
+html[data-theme="light"] .carousel-track-container {
+  border-color: var(--line);
+}
+html[data-theme="light"] :is(.carousel-category, .carousel-tools p) {
+  color: var(--quiet);
+}
+html[data-theme="light"] .project-link {
+  background: rgba(15, 118, 110, 0.08);
+}
+html[data-theme="light"] .project-link:hover {
+  background: var(--accentColor);
+  color: #fff;
+}
+html[data-theme="light"] .carousel-dot:not(.carousel-dot-active) {
+  border-color: rgba(23, 32, 46, 0.55);
+}
+html[data-theme="light"] .carousel-number h3 {
+  opacity: 0.6;
+}
+html[data-theme="light"] :is(.carousel-year, .carousel-tools .tools-label) {
+  opacity: 0.8;
+}
+/* A page-coloured disc keeps the icons visible where they pass over his shirt */
+html[data-theme="light"] .social-icons svg {
+  border-radius: 50%;
+  background: var(--backgroundColor);
+  box-shadow: 0 0 0 7px var(--backgroundColor);
+}
+
+/* ── Loading screen: each version opens with its own ── */
+html .loading-screen {
+  background: linear-gradient(135deg, #0a0e17 0%, #0d1626 55%, #10273a 100%);
+}
+html :is(.loading-header, .loading-marquee) {
+  color: #eae5ec;
+}
+html .loaderGame-line {
+  background-color: #eae5ec;
+}
+html .loading-marquee span::before {
+  background-color: #eae5ec;
+}
+html .loading-wrap {
+  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35), 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+/* The circle that grows into the page has the page's own colour */
+html .loading-wrap::after {
+  background-color: var(--backgroundColor);
+}
+html[data-theme="light"] .loading-screen {
+  background: linear-gradient(135deg, #fbf7ef 0%, #f6f0e5 50%, #ece0cd 100%);
+}
+html[data-theme="light"] :is(.loading-header, .loading-marquee) {
+  color: #17202e;
+}
+html[data-theme="light"] .loaderGame-line,
+html[data-theme="light"] .loading-marquee span::before {
+  background-color: #17202e;
+}
+html[data-theme="light"] .loading-wrap {
+  box-shadow: 0 15px 15px rgba(0, 0, 0, 0.2);
+}
+html .loading-button {
+  color: #eae5ec;
+}

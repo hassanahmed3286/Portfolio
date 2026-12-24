@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
+import ThemeToggle from "./ThemeToggle";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { prefersReducedMotion } from "./utils/motion";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
@@ -13,7 +15,7 @@ const Navbar = () => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
-      smooth: 1.7,
+      smooth: prefersReducedMotion() ? 0 : 1.7,
       speed: 1.7,
       effects: true,
       autoResize: true,
@@ -35,7 +37,11 @@ const Navbar = () => {
         }
       });
     });
+    let width = window.innerWidth;
     window.addEventListener("resize", () => {
+      // Height-only changes on touch screens are just the address bar
+      if (ScrollTrigger.isTouch === 1 && window.innerWidth === width) return;
+      width = window.innerWidth;
       ScrollSmoother.refresh(true);
     });
   }, []);
@@ -68,6 +74,9 @@ const Navbar = () => {
             <a data-href="#contact" href="#contact">
               <HoverLinks text="CONTACT" />
             </a>
+          </li>
+          <li>
+            <ThemeToggle />
           </li>
         </ul>
       </div>

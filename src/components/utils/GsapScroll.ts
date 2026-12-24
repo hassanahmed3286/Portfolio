@@ -1,12 +1,19 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import { prefersReducedMotion } from "./motion";
+
+let intensityTimer: number | undefined;
+let screenFlicker: gsap.core.Timeline | undefined;
 
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
 ) {
   let intensity: number = 0;
-  setInterval(() => {
+  // This runs again after a resize, so stop the previous flicker first
+  clearInterval(intensityTimer);
+  screenFlicker?.kill();
+  intensityTimer = window.setInterval(() => {
     intensity = Math.random();
   }, 200);
   const tl1 = gsap.timeline({
@@ -52,11 +59,14 @@ export function setCharTimeline(
       object.material.transparent = true;
       object.material.opacity = 0;
       object.material.emissive.set("#B0F5EA");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
-        emissiveIntensity: () => intensity * 8,
-        duration: () => Math.random() * 0.6,
-        delay: () => Math.random() * 0.1,
-      });
+      if (!prefersReducedMotion()) {
+        screenFlicker = gsap.timeline({ repeat: -1, repeatRefresh: true });
+        screenFlicker.to(object.material, {
+          emissiveIntensity: () => intensity * 8,
+          duration: () => Math.random() * 0.6,
+          delay: () => Math.random() * 0.1,
+        });
+      }
       screenLight = object;
     }
   });

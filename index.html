@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <!-- <link rel="icon" type="image/svg+xml" href="/" /> -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Light or dark: ?theme=dark in the address, else the visitor's last choice, else light
+    try {
+      var theme = new URLSearchParams(location.search).get("theme") || localStorage.getItem("theme");
+      if (theme === "dark") document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- media="print" keeps a slow font server from holding up the whole site -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+    media="print" onload="this.media='all'" />
+  <!-- The opening character: start downloading before the scripts have run -->
+  <link rel="preload" href="/models/character-web.enc" as="fetch" crossorigin />
+  <link rel="preload" href="/models/char_enviorment.hdr" as="fetch" crossorigin />
   <title>Muhammad Ahmed Hassan - Full Stack Developer</title>
 </head>
 

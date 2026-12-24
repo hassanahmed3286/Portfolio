@@ -1,16 +1,30 @@
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
+import { prefersReducedMotion } from "./motion";
 
 export function initialFX() {
   document.body.style.overflowY = "auto";
   smoother.paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
   gsap.to("body", {
-    backgroundColor: "#0a0e17",
+    backgroundColor: getComputedStyle(document.documentElement)
+      .getPropertyValue("--backgroundColor")
+      .trim(),
     duration: 0.5,
     delay: 1,
+    // Hand the colour back to the stylesheet, so the theme switch can change it
+    onComplete: () => {
+      document.body.classList.add("site-open");
+      gsap.set("body", { clearProps: "backgroundColor" });
+    },
   });
+
+  if (prefersReducedMotion()) {
+    gsap.set([".landing-h2-info-1", ".landing-h2-2"], { opacity: 0 });
+    gsap.set([".header", ".icons-section", ".nav-fade"], { opacity: 1 });
+    return;
+  }
 
   var landingText = new SplitText(
     [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
@@ -21,11 +35,10 @@ export function initialFX() {
   );
   gsap.fromTo(
     landingText.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 80 },
     {
       opacity: 1,
       duration: 1.2,
-      filter: "blur(0px)",
       ease: "power3.inOut",
       y: 0,
       stagger: 0.025,
@@ -38,11 +51,10 @@ export function initialFX() {
   var landingText2 = new SplitText(".landing-h2-info", TextProps);
   gsap.fromTo(
     landingText2.chars,
-    { opacity: 0, y: 80, filter: "blur(5px)" },
+    { opacity: 0, y: 80 },
     {
       opacity: 1,
       duration: 1.2,
-      filter: "blur(0px)",
       ease: "power3.inOut",
       y: 0,
       stagger: 0.025,

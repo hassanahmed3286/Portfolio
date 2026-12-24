@@ -43,16 +43,16 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4>Full Stack Developer & Automation Engineer</h4>
-                <h5>Freelance / Independent Projects</h5>
+                <h4>Full Stack & AI Engineer</h4>
+                <h5>Freelance & Contract</h5>
               </div>
               <h3>2024 – Present</h3>
             </div>
             <p>
-              Designed and deployed production-grade full stack web applications including coldnerd.com and a solar energy platform.
-              Built cross-platform React Native apps and Shopify e-commerce storefronts.
-              Engineered autonomous Instagram lead generation and DM automation tools.
-              Designed end-to-end workflow automations using n8n, Make.com, and Zapier, integrating AI models (OpenAI, Gemini, Anthropic).
+              Delivered 20+ production applications end to end for clients in Pakistan, the UAE, Australia and the US.
+              Led development of ColdNerd, a commercial Instagram outreach SaaS.
+              Integrated LLMs into 10+ products and built AI media pipelines with speech recognition and computer vision.
+              Automated lead capture, follow-up and reporting with n8n, Make.com and Zapier.
             </p>
           </div>
         </div>

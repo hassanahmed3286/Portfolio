@@ -15,7 +15,10 @@ const Contact = () => {
               </a>
             </p>
             <h4>Education</h4>
-            <p>BS in Software engineering</p>
+            <p>
+              BS in Software Engineering, <br />
+              International Islamic University Islamabad
+            </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
@@ -36,7 +39,7 @@ const Contact = () => {
               Linkedin <MdArrowOutward />
             </a>
             <a
-              href="https://x.com/hassanahmed3286"
+              href="https://x.com/MuhammadAh83484"
               target="_blank"
               data-cursor="disable"
               className="contact-social"
@@ -44,7 +47,7 @@ const Contact = () => {
               Twitter <MdArrowOutward />
             </a>
             <a
-              href="https://www.instagram.com/hassanahmed3286"
+              href="https://www.instagram.com/m_ahmed.dev/"
               target="_blank"
               data-cursor="disable"
               className="contact-social"

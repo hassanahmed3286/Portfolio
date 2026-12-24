@@ -1,9 +1,14 @@
 import { lazy, Suspense } from "react";
 import "./App.css";
+import "./components/styles/Theme.css";
 
-const CharacterModel = lazy(() => import("./components/Character"));
-const MainContainer = lazy(() => import("./components/MainContainer"));
 import { LoadingProvider } from "./context/LoadingProvider";
+
+// Start both downloads right away instead of one after the other
+const characterImport = import("./components/Character");
+const mainImport = import("./components/MainContainer");
+const CharacterModel = lazy(() => characterImport);
+const MainContainer = lazy(() => mainImport);
 
 const App = () => {
   return (

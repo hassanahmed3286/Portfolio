@@ -68,8 +68,9 @@ const Scene = () => {
 
     // Skip drawing while the character is scrolled out of view
     let visible = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const observer = new IntersectionObserver((entries) => {
+      // Several reports can arrive at once; the last one is current
+      visible = entries[entries.length - 1].isIntersecting;
     });
     observer.observe(container);
 

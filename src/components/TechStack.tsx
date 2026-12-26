@@ -222,8 +222,9 @@ const setScene = (container: HTMLElement) => {
     frame = requestAnimationFrame(animate);
   };
 
-  const visibility = new IntersectionObserver(([entry]) => {
-    isVisible = entry.isIntersecting;
+  const visibility = new IntersectionObserver((entries) => {
+    // A busy browser can hand over several reports at once; the last is current
+    isVisible = entries[entries.length - 1].isIntersecting;
     update();
   });
   visibility.observe(container);

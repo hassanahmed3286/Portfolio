@@ -119,6 +119,11 @@ body {
   margin-bottom: -100px;
 }
 
+.tech-canvas {
+  width: 100%;
+  height: 100%;
+}
+
 .techstack h2 {
   font-size: 80px;
   text-align: center;

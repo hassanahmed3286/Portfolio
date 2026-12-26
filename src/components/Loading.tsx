@@ -3,6 +3,7 @@ import "./styles/Loading.css";
 import { useLoading } from "../context/LoadingProvider";
 
 import { prefersReducedMotion } from "./utils/motion";
+import { getTechCanvas } from "./utils/techCanvas";
 import Marquee from "react-fast-marquee";
 
 // How long a full count takes when everything arrives in time
@@ -69,6 +70,11 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
       timing
     );
 
+    // Phones don't show the tech stack balls
+    const prepare = window.setTimeout(() => {
+      if (window.innerWidth > 1024) getTechCanvas();
+    }, 60);
+
     Promise.all([import("./utils/initialFX"), count.finished])
       .then(([{ initialFX }]) => {
         if (cancelled) return;
@@ -89,6 +95,7 @@ const Loading = ({ isReady }: { isReady: boolean }) => {
     return () => {
       cancelled = true;
       clearTimeout(closing);
+      clearTimeout(prepare);
       count.cancel();
     };
   }, [isReady, setIsLoading]);
